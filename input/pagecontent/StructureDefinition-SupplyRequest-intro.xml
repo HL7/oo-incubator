@@ -2,6 +2,11 @@
 	<div>
 		<a name="scope"></a>
 		<h3>Scope and Usage</h3>
+<blockquote class="stu-note" style="background-color: lightblue">
+<p><b>Changes since 6.0.0-ballot5:</b></p>
+<ul><li><a href="https://jira.hl7.org/browse/FHIR-52991">FHIR-52991</a> - Renamed <code>deliverFor</code> to <code>subject</code> and <code>deliverTo</code> to <code>destination</code>, broadened the reference targets, and clarified the intended recipient and delivery destination. The <code>subject</code> search now searches the intended recipient; use <code>destination</code> for the former destination search. Updated the example and compartment membership rules.</li></ul>
+</blockquote>
+
 
 		<p>
 			<strong>This resource is a <em>request</em> resource from a FHIR workflow perspective - see <a href="https://hl7.org/fhir/workflow.html">Workflow</a>.  It is the intent of the Orders and Observation Workgroup to align this resource with  the workflow  pattern for <a href="https://hl7.org/fhir/workflow.html">
@@ -12,7 +17,7 @@ The SupplyRequest resource expresses the need to deliver an item, while the Supp
 		</p>
 
 		<p>
-The SupplyRequest resource is meant for logistics functions only, not for associating a clinical use of the item, which would be done through the clinical resources such as ServiceRequest, DeviceRequest, MedicationRequest resources. The SupplyRequest relates to the Patient resource (in the deliverTo) but that is meant exclusively only for purposes of having a destination for delivery, not a clinical use. 
+The SupplyRequest resource is meant for logistics functions only, not for associating a clinical use of the item, which would be done through the clinical resources such as ServiceRequest, DeviceRequest, MedicationRequest resources. References to Patient in subject or destination identify the intended recipient or delivery context and do not establish clinical use of the item.
 		</p>
 		<p>
 The scope of the SupplyRequest resource is for recording the request of supplies used in the healthcare process to be delivered to a particular location. This includes supplies specifically
@@ -20,7 +25,18 @@ used in the treatment of patients as well as supply movement within an instituti
 materials management to a service unit (nurse station).  This resource does not include the provisioning of transportation
 services.
 </p>
-		<p>
+		<p><code>SupplyRequest.subject</code> identifies the person or entity for whom the supply is intended. <code>SupplyRequest.destination</code> identifies where, or to whom, the supply should be delivered. A Location is a destination, not a subject. The actual receiver is recorded in <code>SupplyDelivery.receiver</code> when delivery occurs; SupplyRequest does not record an actual receiver.</p>
+<h4>Compartment membership</h4>
+<p>The following search parameters define membership of SupplyRequest in the existing FHIR <a href="https://hl7.org/fhir/compartments.html">compartments</a>. A reference must identify the compartment owner directly. These rules apply to the SupplyRequest definition in this guide; the compartment rules for other resource types are defined by FHIR Core.</p>
+<table class="grid">
+<tr><th>Compartment</th><th>Search parameters</th></tr>
+<tr><td>Patient</td><td><code>subject</code>, <code>destination</code></td></tr>
+<tr><td>Practitioner</td><td><code>subject</code>, <code>destination</code>, <code>requester</code></td></tr>
+<tr><td>RelatedPerson</td><td><code>subject</code>, <code>destination</code>, <code>requester</code></td></tr>
+<tr><td>Group</td><td><code>subject</code>, <code>destination</code></td></tr>
+<tr><td>Device</td><td><code>requester</code></td></tr>
+</table>
+<p>
 The SupplyRequest resource allows requesting only a single item.
 If a workflow requires requesting multiple items simultaneously, this is done using multiple instances of this resource.
 These instances can be linked in different ways, depending on the needs of the workflow. For guidance, refer to <a href="https://hl7.org/fhir/request.html#compound">the Request pattern</a>

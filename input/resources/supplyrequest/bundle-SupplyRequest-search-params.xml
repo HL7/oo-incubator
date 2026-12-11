@@ -125,18 +125,20 @@
           <valueCode value="trial-use"/>
         </extension>
         <extension url="http://hl7.org/fhir/build/StructureDefinition/path">
-          <valueString value="SupplyRequest.deliverFor"/>
+          <valueString value="SupplyRequest.subject"/>
         </extension>
         <url value="http://hl7.org/fhir/SearchParameter/SupplyRequest-patient"/>
         <name value="SupplyRequestPatientSearchParameter"/>
-        <description value="The patient or subject for whom the supply is destined"/>
+        <description value="The patient for whom the supply is intended"/>
         <status value="active"/>
         <code value="patient"/>
+        <base value="SupplyRequest"/>
         <type value="reference"/>
-        <expression value="SupplyRequest.deliverFor"/>
+        <expression value="SupplyRequest.subject.where(resolve() is Patient)"/>
         <processingMode value="normal"/>
         <multipleOr value="true"/>
         <multipleAnd value="true"/>
+        <target value="Patient"/>
       </SearchParameter>
     </resource>
   </entry>
@@ -171,18 +173,27 @@
           <valueCode value="trial-use"/>
         </extension>
         <extension url="http://hl7.org/fhir/build/StructureDefinition/path">
-          <valueString value="SupplyRequest.deliverTo"/>
+          <valueString value="SupplyRequest.subject"/>
         </extension>
         <url value="http://hl7.org/fhir/SearchParameter/SupplyRequest-subject"/>
         <name value="SupplyRequestSubjectSearchParameter"/>
-        <description value="The destination of the supply"/>
+        <description value="The person or entity for whom the supply is intended"/>
         <status value="active"/>
         <code value="subject"/>
+        <base value="SupplyRequest"/>
         <type value="reference"/>
-        <expression value="SupplyRequest.deliverTo"/>
+        <expression value="SupplyRequest.subject"/>
         <processingMode value="normal"/>
         <multipleOr value="true"/>
         <multipleAnd value="true"/>
+        <target value="Patient"/>
+        <target value="Practitioner"/>
+        <target value="PractitionerRole"/>
+        <target value="Organization"/>
+        <target value="Group"/>
+        <target value="RelatedPerson"/>
+        <target value="CareTeam"/>
+        <target value="HealthcareService"/>
       </SearchParameter>
     </resource>
   </entry>
@@ -206,6 +217,39 @@
         <processingMode value="normal"/>
         <multipleOr value="true"/>
         <multipleAnd value="true"/>
+      </SearchParameter>
+    </resource>
+  </entry>
+  <entry>
+    <resource>
+      <SearchParameter>
+        <id value="SupplyRequest-destination"/>
+        <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status">
+          <valueCode value="trial-use"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/build/StructureDefinition/path">
+          <valueString value="SupplyRequest.destination"/>
+        </extension>
+        <url value="http://hl7.org/fhir/SearchParameter/SupplyRequest-destination"/>
+        <name value="SupplyRequestDestinationSearchParameter"/>
+        <description value="Where, or to whom, the supply is delivered"/>
+        <status value="active"/>
+        <code value="destination"/>
+        <base value="SupplyRequest"/>
+        <type value="reference"/>
+        <expression value="SupplyRequest.destination"/>
+        <processingMode value="normal"/>
+        <multipleOr value="true"/>
+        <multipleAnd value="true"/>
+        <target value="Patient"/>
+        <target value="Practitioner"/>
+        <target value="PractitionerRole"/>
+        <target value="Organization"/>
+        <target value="Group"/>
+        <target value="RelatedPerson"/>
+        <target value="CareTeam"/>
+        <target value="HealthcareService"/>
+        <target value="Location"/>
       </SearchParameter>
     </resource>
   </entry>

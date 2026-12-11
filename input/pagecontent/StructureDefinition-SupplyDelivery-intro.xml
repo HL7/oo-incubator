@@ -3,6 +3,11 @@
 <div>
 <a name="scope"></a>
 <h3>Scope and Usage</h3>
+<blockquote class="stu-note" style="background-color: lightblue">
+<p><b>Changes since 6.0.0-ballot5:</b></p>
+<ul><li><a href="https://jira.hl7.org/browse/FHIR-52991">FHIR-52991</a> - Broadened the subject, destination, and receiver reference targets and clarified the distinction between the intended recipient, delivery destination, and actual receiver. Added destination search and updated subject and receiver searches and compartment membership rules.</li></ul>
+</blockquote>
+
 <p>
 This resource can represent different stages of supply delivery. After a request to create two separate resources to address dispatch vs. reception, current discussion concluded that one resource with multiple, extensible stages provided a better approach to support the variety of needs to document the different steps.
 HL7 seeks specific feedback on the implementability of one resource type with multiple stages (likely represented in a future IG with specific profiles to determine specific attributes/value sets applicable to each stage - see <a href="ValueSet-supplydelivery-stage.html">valueset-supplydelivery-stage</a>), or whether two (or more) resource types would be more adequate.
@@ -14,6 +19,16 @@ This includes delivery of supplies within or across institution such as transpor
 This resource does not include the provisioning of transportation services.  The SupplyDelivery does not imply that this supply has already been dispensed to the that patient or person, while it could be reserved for that patient or person. 
 Those associations are done in dedicated resources such as the MedicationDispense and DeviceDispense.
 </p>
+<p><code>SupplyDelivery.subject</code> identifies the person or entity for whom the supply is intended. <code>SupplyDelivery.destination</code> identifies where, or to whom, the delivery is sent. <code>SupplyDelivery.receiver</code> identifies the person or entity that actually accepted it. These roles may refer to different entities. A Location is a destination, not a subject or receiver.</p>
+<h4>Compartment membership</h4>
+<p>The following search parameters define membership of SupplyDelivery in the existing FHIR <a href="https://hl7.org/fhir/compartments.html">compartments</a>. A reference must identify the compartment owner directly. These rules apply to the SupplyDelivery definition in this guide; the compartment rules for other resource types are defined by FHIR Core.</p>
+<table class="grid">
+<tr><th>Compartment</th><th>Search parameters</th></tr>
+<tr><td>Patient</td><td><code>subject</code>, <code>destination</code>, <code>receiver</code></td></tr>
+<tr><td>Practitioner</td><td><code>subject</code>, <code>destination</code>, <code>receiver</code>, <code>supplier</code></td></tr>
+<tr><td>RelatedPerson</td><td><code>subject</code>, <code>destination</code>, <code>receiver</code></td></tr>
+<tr><td>Group</td><td><code>subject</code>, <code>destination</code>, <code>receiver</code></td></tr>
+</table>
 <p>Sample use cases include:</p> 
 <ul>
 <li>Movement of bulk supplies between locations</li>

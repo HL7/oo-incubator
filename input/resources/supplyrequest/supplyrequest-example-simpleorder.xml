@@ -46,7 +46,7 @@
   <deliverFrom>
     <display value="Location 1"/>
   </deliverFrom>
-  <deliverTo>
+  <destination>
     <display value="GoodHealth Clinic Receiving"/>
-  </deliverTo>
+  </destination>
 </SupplyRequest>

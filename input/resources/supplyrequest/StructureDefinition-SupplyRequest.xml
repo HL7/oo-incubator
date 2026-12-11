@@ -337,16 +337,23 @@
         <map value=".priorityCode"/>
       </mapping>
     </element>
-    <element id="SupplyRequest.deliverFor">
-      <path value="SupplyRequest.deliverFor"/>
-      <short value="The patient for who the supply request is for"/>
-      <definition value="The patient to whom the supply will be given or for whom they will be used."/>
-      <alias value="subject"/>
+    <element id="SupplyRequest.subject">
+      <path value="SupplyRequest.subject"/>
+      <short value="The person or entity for whom the supply is intended"/>
+      <definition value="The person or entity for whom the supply is intended."/>
+      <alias value="deliverFor"/>
       <min value="0"/>
       <max value="1"/>
       <type>
         <code value="Reference"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Practitioner"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/PractitionerRole"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Organization"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Group"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/RelatedPerson"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/CareTeam"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/HealthcareService"/>
       </type>
       <mapping>
         <identity value="workflow"/>
@@ -695,23 +702,29 @@
         <map value=".participation"/>
       </mapping>
     </element>
-    <element id="SupplyRequest.deliverTo">
-      <path value="SupplyRequest.deliverTo"/>
-      <short value="The destination of the supply"/>
-      <definition value="Where the supply is destined to go."/>
+    <element id="SupplyRequest.destination">
+      <path value="SupplyRequest.destination"/>
+      <short value="The intended delivery destination"/>
+      <definition value="Where, or to whom, the supply is intended to be delivered."/>
+      <alias value="deliverTo"/>
       <min value="0"/>
       <max value="1"/>
       <type>
         <code value="Reference"/>
-        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Organization"/>
-        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Location"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Practitioner"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/PractitionerRole"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Organization"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Group"/>
         <targetProfile value="http://hl7.org/fhir/StructureDefinition/RelatedPerson"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/CareTeam"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/HealthcareService"/>
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Location"/>
       </type>
       <mapping>
         <identity value="workflow"/>
         <map value="Request.deliverTo"/>
-        <comment value="This is about who should receive a result, not who should get the supply"/>
+        <comment value="The intended destination of the supplied item"/>
       </mapping>
       <mapping>
         <identity value="v2"/>
