@@ -166,12 +166,10 @@
        fill="black"
        class="diagram-class-detail"><a
    id="n469"
-   xlink:href="supplyrequest-definitions.html#SupplyRequest.deliverFor"><title
-   id="title104449">The patient to whom the supply will be given or for whom they will be used</title>deliverFor</a> : <a
+   xlink:href="StructureDefinition-SupplyRequest-definitions.html#SupplyRequest.subject"><title
+   id="title104449">The person or entity for whom the supply is intended</title>subject</a> : <a
    id="n470"
-   xlink:href="references.html#Reference">Reference</a> [0..1] « <a
-   id="n471"
-   xlink:href="patient.html#Patient">Patient</a> »</text>
+   xlink:href="https://hl7.org/fhir/6.0.0-ballot5/references.html#Reference">Reference</a> [0..1]<title>Allowed targets: Patient, Practitioner, PractitionerRole, Organization, Group, RelatedPerson, CareTeam, HealthcareService</title></text>
     <text
        id="n476"
        x="6.0"
@@ -347,24 +345,11 @@
        fill="black"
        class="diagram-class-detail"><a
    id="n591"
-   xlink:href="supplyrequest-definitions.html#SupplyRequest.deliverTo"><title
-   id="title104528">Where the supply is destined to go</title>deliverTo</a> : <a
+   xlink:href="StructureDefinition-SupplyRequest-definitions.html#SupplyRequest.destination"><title
+   id="title104528">Where, or to whom, the supply is intended to be delivered</title>destination</a> : <a
    id="n592"
-   xlink:href="references.html#Reference">Reference</a> [0..1] « <a
-   id="n593"
-   xlink:href="organization.html#Organization">Organization</a>|<a
-   id="n594"
-   xlink:href="location.html#Location">Location</a>|<a
-   id="n595"
-   xlink:href="patient.html#Patient">Patient</a>|</text>
-    <text
-       id="n596"
-       x="26.0"
-       y="308.0"
-       fill="black"
-       class="diagram-class-detail"><a
-   id="n597"
-   xlink:href="relatedperson.html#RelatedPerson">RelatedPerson</a> »</text>
+   xlink:href="https://hl7.org/fhir/6.0.0-ballot5/references.html#Reference">Reference</a> [0..1]<title>Allowed targets: Patient, Practitioner, PractitionerRole, Organization, Group, RelatedPerson, CareTeam, HealthcareService, Location</title></text>
+
   </g>
   <g
      id="n606"

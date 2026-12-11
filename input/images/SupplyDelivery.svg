@@ -153,12 +153,10 @@
        fill="black"
        class="diagram-class-detail"><a
    id="n327"
-   xlink:href="supplydelivery-definitions.html#SupplyDelivery.patient"><title
-   id="title104756">A link to a resource representing the person whom the delivered item is for</title>patient</a> : <a
+   xlink:href="StructureDefinition-SupplyDelivery-definitions.html#SupplyDelivery.subject"><title
+   id="title104756">The person or entity for whom the delivered supply is intended.</title>subject</a> : <a
    id="n328"
-   xlink:href="references.html#Reference">Reference</a> [0..1] « <a
-   id="n329"
-   xlink:href="patient.html#Patient">Patient</a> »</text>
+   xlink:href="https://hl7.org/fhir/6.0.0-ballot5/references.html#Reference">Reference</a> [0..1]<title>Allowed targets: Patient, Practitioner, PractitionerRole, Organization, Group, RelatedPerson, CareTeam, HealthcareService</title></text>
     <text
        id="n334"
        x="6.0"
@@ -220,12 +218,10 @@
        fill="black"
        class="diagram-class-detail"><a
    id="n371"
-   xlink:href="supplydelivery-definitions.html#SupplyDelivery.destination"><title
-   id="title104786">Identification of the facility/location where the delivery was shipped to</title>destination</a> : <a
+   xlink:href="StructureDefinition-SupplyDelivery-definitions.html#SupplyDelivery.destination"><title
+   id="title104786">Where, or to whom, the delivery is sent.</title>destination</a> : <a
    id="n372"
-   xlink:href="references.html#Reference">Reference</a> [0..1] « <a
-   id="n373"
-   xlink:href="location.html#Location">Location</a> »</text>
+   xlink:href="https://hl7.org/fhir/6.0.0-ballot5/references.html#Reference">Reference</a> [0..1]<title>Allowed targets: Patient, Practitioner, PractitionerRole, Organization, Group, RelatedPerson, CareTeam, HealthcareService, Location</title></text>
     <text
        id="n378"
        x="6.0"
@@ -233,22 +229,11 @@
        fill="black"
        class="diagram-class-detail"><a
    id="n379"
-   xlink:href="supplydelivery-definitions.html#SupplyDelivery.receiver"><title
-   id="title104792">Identifies the individual or organization that received the delivery</title>receiver</a> : <a
+   xlink:href="StructureDefinition-SupplyDelivery-definitions.html#SupplyDelivery.receiver"><title
+   id="title104792">The person or entity that actually accepted the delivery.</title>receiver</a> : <a
    id="n380"
-   xlink:href="references.html#Reference">Reference</a> [0..*] « <a
-   id="n381"
-   xlink:href="practitioner.html#Practitioner">Practitioner</a>|<a
-   id="n382"
-   xlink:href="practitionerrole.html#PractitionerRole">PractitionerRole</a>|</text>
-    <text
-       id="n383"
-       x="26.0"
-       y="196.0"
-       fill="black"
-       class="diagram-class-detail"><a
-   id="n384"
-   xlink:href="organization.html#Organization">Organization</a> »</text>
+   xlink:href="https://hl7.org/fhir/6.0.0-ballot5/references.html#Reference">Reference</a> [0..*]<title>Allowed targets: Patient, Practitioner, PractitionerRole, Organization, Group, RelatedPerson, CareTeam, HealthcareService</title></text>
+
   </g>
   <g
      id="n392"

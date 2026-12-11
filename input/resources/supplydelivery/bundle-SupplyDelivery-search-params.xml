@@ -61,14 +61,23 @@
         </extension>
         <url value="http://hl7.org/fhir/SearchParameter/SupplyDelivery-subject"/>
         <name value="SupplyDeliverySubjectSearchParameter"/>
-        <description value="Individual(s) or organization for whom the item is supplied"/>
+        <description value="The person or entity for whom the supply is intended"/>
         <status value="active"/>
         <code value="subject"/>
+        <base value="SupplyDelivery"/>
         <type value="reference"/>
         <expression value="SupplyDelivery.subject"/>
         <processingMode value="normal"/>
         <multipleOr value="true"/>
         <multipleAnd value="true"/>
+        <target value="Patient"/>
+        <target value="Practitioner"/>
+        <target value="PractitionerRole"/>
+        <target value="Organization"/>
+        <target value="Group"/>
+        <target value="RelatedPerson"/>
+        <target value="CareTeam"/>
+        <target value="HealthcareService"/>
       </SearchParameter>
     </resource>
   </entry>
@@ -84,14 +93,23 @@
         </extension>
         <url value="http://hl7.org/fhir/SearchParameter/SupplyDelivery-receiver"/>
         <name value="SupplyDeliveryReceiverSearchParameter"/>
-        <description value="Who collected the Supply"/>
+        <description value="The person or entity that actually accepted the delivery"/>
         <status value="active"/>
         <code value="receiver"/>
+        <base value="SupplyDelivery"/>
         <type value="reference"/>
         <expression value="SupplyDelivery.receiver"/>
         <processingMode value="normal"/>
         <multipleOr value="true"/>
         <multipleAnd value="true"/>
+        <target value="Patient"/>
+        <target value="Practitioner"/>
+        <target value="PractitionerRole"/>
+        <target value="Organization"/>
+        <target value="Group"/>
+        <target value="RelatedPerson"/>
+        <target value="CareTeam"/>
+        <target value="HealthcareService"/>
       </SearchParameter>
     </resource>
   </entry>
@@ -138,6 +156,39 @@
         <processingMode value="normal"/>
         <multipleOr value="true"/>
         <multipleAnd value="true"/>
+      </SearchParameter>
+    </resource>
+  </entry>
+  <entry>
+    <resource>
+      <SearchParameter>
+        <id value="SupplyDelivery-destination"/>
+        <extension url="http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status">
+          <valueCode value="trial-use"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/build/StructureDefinition/path">
+          <valueString value="SupplyDelivery.destination"/>
+        </extension>
+        <url value="http://hl7.org/fhir/SearchParameter/SupplyDelivery-destination"/>
+        <name value="SupplyDeliveryDestinationSearchParameter"/>
+        <description value="Where, or to whom, the supply is delivered"/>
+        <status value="active"/>
+        <code value="destination"/>
+        <base value="SupplyDelivery"/>
+        <type value="reference"/>
+        <expression value="SupplyDelivery.destination"/>
+        <processingMode value="normal"/>
+        <multipleOr value="true"/>
+        <multipleAnd value="true"/>
+        <target value="Patient"/>
+        <target value="Practitioner"/>
+        <target value="PractitionerRole"/>
+        <target value="Organization"/>
+        <target value="Group"/>
+        <target value="RelatedPerson"/>
+        <target value="CareTeam"/>
+        <target value="HealthcareService"/>
+        <target value="Location"/>
       </SearchParameter>
     </resource>
   </entry>
